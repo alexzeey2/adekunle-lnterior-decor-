@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adekunle Interior Decor - Crafting Elegant Spaces</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark-gold: #B8941E;
+            --rich-black: #0A0A0A;
+            --soft-black: #1C1C1C;
+            --charcoal: #2D2D2D;
+            --white: #FFFFFF;
+            --off-white: #F8F8F8;
+            --light-gray: #E5E5E5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background-color: var(--rich-black);
+            color: var(--off-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(to bottom, rgba(10, 10, 10, 0.98), rgba(10, 10, 10, 0.95));
+            backdrop-filter: blur(20px);
+            padding: 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--gold);
+            margin-bottom: 0.1rem;
+        }
+
+        .logo-text p {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: var(--off-white);
+            opacity: 0.7;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 0.5rem;
+        }
+
+        .menu-toggle span {
+            width: 28px;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(7px, 7px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(to bottom, var(--soft-black), var(--rich-black));
+            padding: 6rem 2rem 2rem;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 999;
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        nav.active {
+            right: 0;
+        }
+
+        nav a {
+            display: block;
+            color: var(--off-white);
+            text-decoration: none;
+            padding: 1rem 0;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.3s ease;
+            font-weight: 400;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+            padding-left: 1rem;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.8);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 998;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 3rem 1.5rem 4rem;
+            background: linear-gradient(135deg, var(--rich-black) 0%, var(--soft-black) 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-image-container {
+            margin: 2rem 0 2.5rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 
+                0 25px 60px rgba(0, 0, 0, 0.6),
+                0 0 0 1px rgba(212, 175, 55, 0.15);
+            position: relative;
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--soft-black) 100%);
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            color: rgba(212, 175, 55, 0.3);
+        }
+
+        .hero-placeholder svg {
+            width: 100px;
+            height: 100px;
+            opacity: 0.4;
+        }
+
+        .hero-placeholder-text {
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .hero-tagline {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--gold);
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 1.5rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 0 1.5rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        /* Projects Section */
+        .projects {
+            background: var(--soft-black);
+        }
+
+        .projects-scroll-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .projects-grid {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            padding: 0 1.5rem 1rem;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .projects-grid::-webkit-scrollbar {
+            display: none;
+        }
+
+        .project-card {
+            flex: 0 0 85%;
+            max-width: 400px;
+            background: var(--charcoal);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            scroll-snap-align: center;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--soft-black) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.08);
+        }
+
+        .image-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            color: rgba(212, 175, 55, 0.3);
+        }
+
+        .image-placeholder svg {
+            width: 60px;
+            height: 60px;
+            opacity: 0.5;
+        }
+
+        .image-placeholder-text {
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-description {
+            font-size: 0.9rem;
+            color: var(--light-gray);
+            line-height: 1.6;
+        }
+
+        .scroll-indicator {
+            text-align: center;
+            padding: 2rem 0 0;
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .scroll-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .scroll-dot.active {
+            background: var(--gold);
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: var(--rich-black);
+        }
+
+        .testimonials-scroll-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials-container {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            padding: 0 1.5rem 1rem;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .testimonials-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .testimonial-card {
+            flex: 0 0 85%;
+            max-width: 500px;
+            background: rgba(45, 45, 45, 0.5);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            position: relative;
+            scroll-snap-align: center;
+        }
+
+        .quote-mark {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--gold);
+            opacity: 0.2;
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--off-white);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--rich-black);
+            flex-shrink: 0;
+        }
+
+        .author-info .name {
+            font-weight: 600;
+            color: var(--gold);
+            font-size: 0.95rem;
+        }
+
+        .author-info .location {
+            font-size: 0.85rem;
+            color: var(--light-gray);
+            opacity: 0.8;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--soft-black), var(--charcoal));
+            text-align: center;
+            padding: 4rem 1.5rem;
+        }
+
+        .cta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .cta-subtitle {
+            font-size: 1rem;
+            color: var(--light-gray);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            color: var(--rich-black);
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+        }
+
+        .cta-button svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--rich-black);
+            padding: 3rem 1.5rem 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .footer-nav a {
+            color: var(--light-gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-nav a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: var(--light-gray);
+            opacity: 0.6;
+        }
+
+        /* Decorative Elements */
+        .decorative-line {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0.3;
+            margin: 3rem 0;
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .project-card, .testimonial-card {
+                flex: 0 0 45%;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .project-card {
+                flex: 0 0 30%;
+            }
+            
+            .testimonial-card {
+                flex: 0 0 40%;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <img src="https://i.supaimg.com/a80dc3b3-93c4-449b-b3d3-911acad4e4f9.jpg" alt="Adekunle Interior Decor Logo">
+                </div>
+                <div class="logo-text">
+                    <h1>ADEKUNLE</h1>
+                    <p>Interior Decor</p>
+                </div>
+            </div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Navigation Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Navigation Menu -->
+    <nav id="navigation">
+        <a href="#home">Home</a>
+        <a href="#projects">POP Designs</a>
+        <a href="#projects">Painting & Screening</a>
+        <a href="#projects">Portfolio</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+        <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(212, 175, 55, 0.2);">
+            <a href="mailto:adekunleinteriorcompany@gmail.com" style="border: none; padding: 0.5rem 0; font-size: 0.9rem; word-break: break-all;">
+                adekunleinteriorcompany@gmail.com
+            </a>
+            <a href="tel:+2348083426972" style="border: none; padding: 0.5rem 0; font-size: 0.95rem;">
+                +234 808 342 6972
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-image-container">
+                <img src="https://i.supaimg.com/0e952b92-a2fd-4c3e-8b85-fd6497b9f2f8.jpg" alt="Luxury Interior Design - Elegant Living Room">
+            </div>
+            <div class="hero-tagline">Crafting Elegant Spaces</div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="section-header">
+            <h2 class="section-title">Our Projects</h2>
+        </div>
+        <div class="projects-scroll-container">
+            <div class="projects-grid" id="projectsGrid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://i.supaimg.com/26dd2fe9-70da-4e53-840e-dba0d0877f1d.jpg" alt="Luxury POP Ceiling">
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title">Luxury POP Ceiling</h3>
+                        <p class="project-description">Elegant geometric ceiling designs with integrated lighting solutions</p>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://i.supaimg.com/2d44e23a-4742-4dc6-9b5f-9311492887f7.jpg" alt="Modern Screening & Paint">
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title">Modern Screening & Paint</h3>
+                        <p class="project-description">Contemporary wall treatments and decorative screening solutions</p>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://i.supaimg.com/311aeff3-33d2-4060-8690-e8da181793f5.jpg" alt="Full Interior Makeover">
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title">Full Interior Makeover</h3>
+                        <p class="project-description">Complete interior transformation with bespoke design elements</p>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <div class="scroll-dot active" data-index="0"></div>
+                <div class="scroll-dot" data-index="1"></div>
+                <div class="scroll-dot" data-index="2"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-header">
+            <h2 class="section-title">Testimonials</h2>
+        </div>
+        <div class="testimonials-scroll-container">
+            <div class="testimonials-container" id="testimonialsContainer">
+                <div class="testimonial-card">
+                    <div class="quote-mark">"</div>
+                    <p class="testimonial-text">Adekunle and his team transformed my home! The work is breathtaking. Every detail was carefully considered and the result exceeded my expectations.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">H</div>
+                        <div class="author-info">
+                            <div class="name">Happy Client</div>
+                            <div class="location">Lagos</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote-mark">"</div>
+                    <p class="testimonial-text">Adekunle and his team nailed everything from start to finish. Professional, skilled, and truly dedicated to excellence.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MI</div>
+                        <div class="author-info">
+                            <div class="name">Mrs. Ibrahim</div>
+                            <div class="location">Lekki</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <div class="scroll-dot active" data-index="0"></div>
+                <div class="scroll-dot" data-index="1"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="decorative-line"></div>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <h2 class="cta-title">Ready to Transform Your Space?</h2>
+        <p class="cta-subtitle">Let's discuss your interior design project and bring your vision to life</p>
+        <a href="https://wa.me/2348083426972" class="cta-button">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+            Get a Free Quote on WhatsApp
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div style="margin-bottom: 2rem;">
+                <p style="color: var(--gold); font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem;">Contact Us</p>
+                <p style="margin-bottom: 0.5rem;">
+                    <a href="mailto:adekunleinteriorcompany@gmail.com" style="color: var(--light-gray); text-decoration: none; transition: color 0.3s ease;">
+                        adekunleinteriorcompany@gmail.com
+                    </a>
+                </p>
+                <p>
+                    <a href="tel:+2348083426972" style="color: var(--light-gray); text-decoration: none; transition: color 0.3s ease;">
+                        +234 808 342 6972
+                    </a>
+                </p>
+            </div>
+            <nav class="footer-nav">
+                <a href="#home">Home</a>
+                <a href="#projects">Projects</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <p class="copyright">&copy; 2026 Adekunle Interior Decor. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navigation = document.getElementById('navigation');
+        const overlay = document.getElementById('overlay');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navigation.classList.toggle('active');
+            overlay.classList.toggle('active');
+        });
+
+        overlay.addEventListener('click', () => {
+            menuToggle.classList.remove('active');
+            navigation.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navigation.classList.remove('active');
+                overlay.classList.remove('active');
+            });
+        });
+
+        // Projects scroll functionality
+        const projectsGrid = document.getElementById('projectsGrid');
+        const projectDots = document.querySelectorAll('.projects .scroll-dot');
+        
+        projectsGrid.addEventListener('scroll', () => {
+            const scrollLeft = projectsGrid.scrollLeft;
+            const cardWidth = projectsGrid.querySelector('.project-card').offsetWidth + 24; // card width + gap
+            const activeIndex = Math.round(scrollLeft / cardWidth);
+            
+            projectDots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === activeIndex);
+            });
+        });
+
+        projectDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const index = parseInt(dot.dataset.index);
+                const cardWidth = projectsGrid.querySelector('.project-card').offsetWidth + 24;
+                projectsGrid.scrollTo({
+                    left: cardWidth * index,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Testimonials scroll functionality
+        const testimonialsContainer = document.getElementById('testimonialsContainer');
+        const testimonialDots = document.querySelectorAll('.testimonials .scroll-dot');
+        
+        testimonialsContainer.addEventListener('scroll', () => {
+            const scrollLeft = testimonialsContainer.scrollLeft;
+            const cardWidth = testimonialsContainer.querySelector('.testimonial-card').offsetWidth + 24;
+            const activeIndex = Math.round(scrollLeft / cardWidth);
+            
+            testimonialDots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === activeIndex);
+            });
+        });
+
+        testimonialDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const index = parseInt(dot.dataset.index);
+                const cardWidth = testimonialsContainer.querySelector('.testimonial-card').offsetWidth + 24;
+                testimonialsContainer.scrollTo({
+                    left: cardWidth * index,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
